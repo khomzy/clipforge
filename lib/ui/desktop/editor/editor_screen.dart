@@ -14,6 +14,7 @@ import 'preview_panel.dart';
 import 'timeline_panel.dart';
 import '../../../features/export/export_dialog.dart';
 import '../../../features/effects/node_model.dart';
+import '../../../features/effects/professional_node_inspector.dart';
 
 class _UndoIntent extends Intent {}
 
@@ -122,8 +123,8 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
     switch (_leftTab) {
       case 'effects':
         return NodeGraphPanel(
-          onSelectionChanged: () => setState(() {}),
           selectedClipId: _selectedClipId,
+          onSelectionChanged: () => setState(() {}),
         );
       case 'audio':
         return _AudioPanel(project: widget.project, onAdd: _addAudioAtPlayhead);
@@ -132,7 +133,7 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
         return _ClipToolsPanel(
           mode: _leftTab,
           project: widget.project,
-          selectedClipId: _selectedClipId,
+          
           snapshot: _snapshot,
           commit: _commit,
           onChanged: () {
@@ -143,7 +144,7 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
       case 'ai':
         return _AiPanel(
           project: widget.project,
-          selectedClipId: _selectedClipId,
+          
           onRemoveSilence: _removeSilence,
         );
       default:
@@ -387,7 +388,7 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
                               project: widget.project)),
                       _InspectorPanel(
                   project: widget.project,
-                  selectedClipId: _selectedClipId,
+                  
                   snapshot: _snapshot,
                   commit: _commit,
                   onChanged: () {
@@ -400,7 +401,7 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
                 ),
                 TimelinePanel(
                   project: widget.project,
-                  selectedClipId: _selectedClipId,
+                  
                   onSelect: (id) => setState(() => _selectedClipId = id),
                   onSplit: _splitSelected,
                   onDelete: _deleteSelected,
@@ -500,12 +501,12 @@ class _LeftToolRail extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                _RailItem(icon: Icons.video_library_outlined, label: 'Media',
+                _RailItem(icon: Icons.video_library_outlined, label: 'Video Lab',
                     selected: tab == 'media', onTap: () => onTab('media')),
                 _RailItem(icon: Icons.text_fields, label: 'Text', onTap: onText),
                 _RailItem(icon: Icons.music_note_outlined, label: 'Audio',
                     selected: tab == 'audio', onTap: () => onTab('audio')),
-                _RailItem(icon: Icons.auto_awesome_outlined, label: 'Effects',
+                _RailItem(icon: Icons.account_tree_outlined, label: 'Comp',
                     selected: tab == 'effects', onTap: () => onTab('effects')),
                 _RailItem(icon: Icons.compare_outlined, label: 'Transitions',
                     selected: tab == 'transitions',
@@ -596,7 +597,7 @@ class _MediaPanel extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 14, 8, 8),
             child: Row(
               children: [
-                const Text('Media',
+                const Text('Video Lab',
                     style:
                         TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 const Spacer(),

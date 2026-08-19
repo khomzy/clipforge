@@ -11,9 +11,14 @@ const double _nodeW = 150;
 const double _nodeH = 64;
 
 class NodeGraphPanel extends StatefulWidget {
+  final String? selectedClipId;
   final VoidCallback? onSelectionChanged;
 
-  const NodeGraphPanel({super.key, this.onSelectionChanged});
+  const NodeGraphPanel({
+    super.key, 
+    this.selectedClipId,
+    this.onSelectionChanged,
+  });
 
   @override
   State<NodeGraphPanel> createState() => _NodeGraphPanelState();
@@ -177,9 +182,9 @@ class _NodeGraphPanelState extends State<NodeGraphPanel> {
       items: kinds
           .map((k) => PopupMenuItem(
                 value: k.name,
-                enabled: k != NodeKind.tracker,
+                enabled: true,
                 child: Text(
-                  k == NodeKind.tracker ? 'Tracker (soon)' : k.name,
+                  k.name,
                   style: const TextStyle(fontSize: 12),
                 ),
               ))
@@ -221,6 +226,20 @@ class _NodeGraphPanelState extends State<NodeGraphPanel> {
         return const Color(0xFFF9A825);
       case NodeKind.merge:
         return const Color(0xFF7B1FA2);
+      case NodeKind.range:
+      case NodeKind.chromaKey:
+      case NodeKind.lumaKey:
+        return const Color(0xFF00695C);
+      case NodeKind.glow:
+      case NodeKind.vignette:
+      case NodeKind.sharpen:
+        return const Color(0xFFAD1457);
+      case NodeKind.timeRemap:
+        return const Color(0xFF6A1B9A);
+      case NodeKind.noise:
+      case NodeKind.sepia:
+      case NodeKind.pixelate:
+        return const Color(0xFF5D4037);
       default:
         return const Color(0xFF455A64);
     }

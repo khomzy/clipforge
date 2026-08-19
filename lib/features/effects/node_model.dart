@@ -21,6 +21,16 @@ enum NodeKind {
   merge,
   timer,
   freeze,
+  range,
+  chromaKey,
+  lumaKey,
+  glow,
+  timeRemap,
+  noise,
+  vignette,
+  sharpen,
+  sepia,
+  pixelate,
 }
 
 class EffectNode {
@@ -96,28 +106,31 @@ class NodeGraph {
       case NodeKind.flare:
         return {'size': 140.0, 'x': 70.0, 'y': 25.0};
       case NodeKind.timer:
-      final sz = d('size').clamp(12, 120).round();
-      final tpos = d('pos').round();
-      String xy;
-      switch (tpos) {
-        case 1:
-          xy = 'x=w-tw-w*0.04:y=h*0.04';
-          break;
-        case 2:
-          xy = 'x=w*0.04:y=h-th-h*0.04';
-          break;
-        default:
-          xy = 'x=w-tw-w*0.04:y=h-th-h*0.04';
-      }
-      return "drawtext=$fp:text='%{pts\\:hms}':fontcolor=white@0.9:fontsize=$sz:$xy";
-    case NodeKind.freeze:
-      return ''; // handled by the preview/export engines
-    case NodeKind.merge:
-        return {'mode': 0.0, 'overlayAsset': '', 'topAsset': ''};
-      case NodeKind.timer:
         return {'size': 36.0, 'pos': 0.0};
       case NodeKind.freeze:
         return {'at': 0.0, 'hold': 1.0};
+      case NodeKind.merge:
+        return {'mode': 0.0, 'overlayAsset': '', 'topAsset': ''};
+      case NodeKind.range:
+        return {'low': 0.0, 'high': 1.0, 'softness': 0.1, 'invert': false};
+      case NodeKind.chromaKey:
+        return {'color': 0xFF00FF00, 'similarity': 0.5, 'smoothness': 0.1};
+      case NodeKind.lumaKey:
+        return {'threshold': 0.5, 'softness': 0.1};
+      case NodeKind.glow:
+        return {'threshold': 0.8, 'radius': 20.0, 'intensity': 0.5};
+      case NodeKind.timeRemap:
+        return {'speed': 1.0, 'reverse': false};
+      case NodeKind.noise:
+        return {'amount': 0.1, 'monochrome': true};
+      case NodeKind.vignette:
+        return {'intensity': 0.5, 'roundness': 0.5};
+      case NodeKind.sharpen:
+        return {'amount': 0.5};
+      case NodeKind.sepia:
+        return {'amount': 1.0};
+      case NodeKind.pixelate:
+        return {'size': 10.0};
       default:
         return {};
     }
@@ -127,7 +140,10 @@ class NodeGraph {
 String _filterFor(EffectNode n) {
   final p = n.params;
   double d(String k) => (p[k] as num?)?.toDouble() ?? 0;
-  final font = findFont();
+  String? font;
+  try {
+    font = findFont();
+  } catch (_) {}
   final fp = font != null ? 'fontfile=$font' : 'font=Sans';
 
   switch (n.kind) {
@@ -204,10 +220,41 @@ String _filterFor(EffectNode n) {
       }
       return "drawtext=$fp:text='%{pts\\:hms}':fontcolor=white@0.9:fontsize=$sz:$xy";
     case NodeKind.freeze:
-      return ''; // handled by the preview/export engines
+      return '';
+    case NodeKind.range:
+      final low = d('low');
+      final high = d('high');
+      final soft = d('softness').clamp(0, 1);
+      final invert = p['invert'] == true;
+      return 'lut=luma=val<$low?0:val>$high?0:val';
+    case NodeKind.chromaKey:
+      final similarity = d('similarity').clamp(0, 1);
+      return 'chromakey=color=0x00FF00:similarity=$similarity';
+    case NodeKind.lumaKey:
+      final threshold = d('threshold');
+      return 'lut=luma=val<$threshold?0:255';
+    case NodeKind.glow:
+      final threshold = d('threshold');
+      final radius = d('radius').clamp(1, 50).round();
+      return 'boxblur=${radius}:1';
+    case NodeKind.timeRemap:
+      final speed = d('speed').clamp(0.1, 4.0);
+      return "setpts=${(1/speed).toStringAsFixed(2)}*PTS";
+    case NodeKind.noise:
+      final amount = d('amount').clamp(0, 1);
+      return 'noise=all=${amount.toStringAsFixed(2)}';
+    case NodeKind.vignette:
+      final intensity = d('intensity');
+      return 'vignette=${intensity.toStringAsFixed(2)}';
+    case NodeKind.sharpen:
+      final amount = d('amount').clamp(0, 2);
+      return 'unsharp=5:5:${amount.toStringAsFixed(2)}';
+    case NodeKind.sepia:
+      return 'colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131';
+    case NodeKind.pixelate:
+      final size = d('size').clamp(2, 50).round();
+      return 'scale=iw/$size:ih/$size,scale=iw*${size}:ih*${size}:flags=neighbor';
     case NodeKind.merge:
-      // When an overlay source is assigned, preview composites it in Dart
-      // and export handles it via M-spans (next milestone).
       if ((p['overlayAsset'] as String? ?? '').isNotEmpty) return '';
       switch (d('mode').round().clamp(0, 3)) {
         case 1:
@@ -257,7 +304,7 @@ class GraphStore {
 
   static NodeGraph get current => activeClipId == null
       ? graph
-      : (perClip[activeClipId] ??= NodeGraph.seed());
+       : (perClip[activeClipId!] ??= NodeGraph.seed());
 
   static NodeGraph graphFor(String clipId) =>
       perClip[clipId] ??= NodeGraph.seed();
