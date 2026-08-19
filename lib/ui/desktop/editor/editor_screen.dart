@@ -133,7 +133,7 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
         return _ClipToolsPanel(
           mode: _leftTab,
           project: widget.project,
-          
+          selectedClipId: _selectedClipId,
           snapshot: _snapshot,
           commit: _commit,
           onChanged: () {
@@ -144,7 +144,7 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
       case 'ai':
         return _AiPanel(
           project: widget.project,
-          
+          selectedClipId: _selectedClipId,
           onRemoveSilence: _removeSilence,
         );
       default:
@@ -388,7 +388,7 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
                               project: widget.project)),
                       _InspectorPanel(
                   project: widget.project,
-                  
+                  selectedClipId: _selectedClipId,
                   snapshot: _snapshot,
                   commit: _commit,
                   onChanged: () {
@@ -401,7 +401,7 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
                 ),
                 TimelinePanel(
                   project: widget.project,
-                  
+                  selectedClipId: _selectedClipId,
                   onSelect: (id) => setState(() => _selectedClipId = id),
                   onSplit: _splitSelected,
                   onDelete: _deleteSelected,
@@ -1366,7 +1366,7 @@ class _AiPanel extends StatelessWidget {
               onTap: () => Navigator.pop(context),
             ),
             _QualityOption(
-              icon: Icons.stability,
+              icon: Icons.video_stable,
               title: 'Stabilization',
               subtitle: 'Fix shaky handheld footage',
               onTap: () => Navigator.pop(context),
@@ -1493,7 +1493,7 @@ class _AiPanel extends StatelessWidget {
           ),
           ListTile(
             dense: true,
-            leading: const Icon(Icons.stability_outlined, color: Colors.white54),
+            leading: const Icon(Icons.video_stable, color: Colors.white54),
             title: const Text('Stabilization', style: TextStyle(fontSize: 12)),
             subtitle: const Text('Fix shaky footage', style: TextStyle(fontSize: 10)),
             trailing: const Text('soon', style: TextStyle(fontSize: 9, color: Colors.white30)),

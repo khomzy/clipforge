@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../features/effects/node_model.dart';
-import '../features/effects/professional_nodes.dart';
-import '../features/effects/effect_presets.dart' as presets;
+import 'node_model.dart';
+import 'professional_nodes.dart';
+import 'effect_presets.dart' as presets;
 
 /// Professional Node Inspector Panel - Shows detailed controls for selected node
 /// Matches DaVinci Resolve/Nuke/Natron inspector panels
