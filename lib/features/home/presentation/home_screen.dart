@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:clipforge/features/projects/presentation/new_project_dialog.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -746,7 +747,12 @@ class _NewProjectButton extends StatelessWidget {
     return SizedBox(
       height: 66,
       child: FilledButton(
-        onPressed: () {},
+        onPressed: () {
+          showDialog(
+            context: context,
+            builder: (context) => const NewProjectDialog(),
+          );
+        },
         style: FilledButton.styleFrom(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(17),
