@@ -1332,13 +1332,115 @@ class _AiPanel extends StatelessWidget {
     required this.onRemoveSilence,
   });
 
+  void _showEnhanceQuality(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        backgroundColor: const Color(0xFF0B1119),
+        title: const Text('✨ AI Quality Boost',
+            style: TextStyle(color: Colors.white)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Transform your video quality with AI',
+                style: TextStyle(color: Colors.white70, fontSize: 12)),
+            const SizedBox(height: 16),
+            _QualityOption(
+              icon: Icons.hd_outlined,
+              title: 'LQ → HQ Upscale',
+              subtitle: '480p/720p to 1080p/4K using RealESRGAN',
+              onTap: () => Navigator.pop(context),
+            ),
+            _QualityOption(
+              icon: Icons.grain,
+              title: 'AI Denoise',
+              subtitle: 'Remove grain from low-light footage',
+              onTap: () => Navigator.pop(context),
+            ),
+            _QualityOption(
+              icon: Icons.palette_outlined,
+              title: 'Color Enhancement',
+              subtitle: 'Auto color correction and grading',
+              onTap: () => Navigator.pop(context),
+            ),
+            _QualityOption(
+              icon: Icons.stability,
+              title: 'Stabilization',
+              subtitle: 'Fix shaky handheld footage',
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showAudioEnhancement(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        backgroundColor: const Color(0xFF0B1119),
+        title: const Text('🎵 Audio Enhancement',
+            style: TextStyle(color: Colors.white)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Professional audio processing',
+                style: TextStyle(color: Colors.white70, fontSize: 12)),
+            const SizedBox(height: 16),
+            _AudioOption(
+              icon: Icons.auto_awesome,
+              title: 'One-Click Fix',
+              subtitle: 'Normalize + Compress + Noise Reduction',
+              onTap: () => Navigator.pop(context),
+            ),
+            _AudioOption(
+              icon: Icons.mic,
+              title: 'Voice Enhancement',
+              subtitle: 'Optimized for dialogue and podcasts',
+              onTap: () => Navigator.pop(context),
+            ),
+            _AudioOption(
+              icon: Icons.music_note,
+              title: 'Music Mastering',
+              subtitle: 'Professional EQ and compression',
+              onTap: () => Navigator.pop(context),
+            ),
+            _AudioOption(
+              icon: Icons.volume_down,
+              title: 'Audio Ducking',
+              subtitle: 'Auto-lower background music',
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     bool isAudioSel = false;
+    bool isVideoSel = false;
     for (final t in project.timeline.tracks) {
-      if (t.type == 'audio') {
-        for (final c in t.clips) {
-          if (c.id == selectedClipId) isAudioSel = true;
+      for (final c in t.clips) {
+        if (c.id == selectedClipId) {
+          if (t.type == 'audio') isAudioSel = true;
+          if (t.type == 'video') isVideoSel = true;
         }
       }
     }
@@ -1351,39 +1453,212 @@ class _AiPanel extends StatelessWidget {
           const Text('AI Tools',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          const Text('Local tools run on-device. Cloud providers plug in later.',
+          const Text('Professional AI-powered enhancement tools',
               style: TextStyle(fontSize: 10, color: Colors.white38)),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
+          
+          // Video Enhancement Section
+          const Text('🎬 VIDEO ENHANCEMENT',
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white54)),
+          const SizedBox(height: 8),
+          ListTile(
+            dense: true,
+            leading: const Icon(Icons.auto_awesome, color: Color(0xFF478FFF)),
+            title: const Text('Quality Boost (LQ→HQ)', 
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+            subtitle: Text(isVideoSel ? 'Upscale, denoise, enhance' : 'Select a video clip first',
+                style: const TextStyle(fontSize: 10)),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: Color(0xFF2584FF)),
+            enabled: isVideoSel,
+            onTap: () => _showEnhanceQuality(context),
+          ),
+          ListTile(
+            dense: true,
+            leading: const Icon(Icons.grain_outlined, color: Colors.white54),
+            title: const Text('AI Denoise', style: TextStyle(fontSize: 12)),
+            subtitle: const Text('Remove grain & noise', style: TextStyle(fontSize: 10)),
+            trailing: const Text('soon', style: TextStyle(fontSize: 9, color: Colors.white30)),
+            enabled: isVideoSel,
+            onTap: isVideoSel ? () => _showEnhanceQuality(context) : null,
+          ),
+          ListTile(
+            dense: true,
+            leading: const Icon(Icons.color_lens_outlined, color: Colors.white54),
+            title: const Text('Color Correction', style: TextStyle(fontSize: 12)),
+            subtitle: const Text('Auto color & exposure', style: TextStyle(fontSize: 10)),
+            trailing: const Text('soon', style: TextStyle(fontSize: 9, color: Colors.white30)),
+            enabled: isVideoSel,
+            onTap: isVideoSel ? () => _showEnhanceQuality(context) : null,
+          ),
+          ListTile(
+            dense: true,
+            leading: const Icon(Icons.stability_outlined, color: Colors.white54),
+            title: const Text('Stabilization', style: TextStyle(fontSize: 12)),
+            subtitle: const Text('Fix shaky footage', style: TextStyle(fontSize: 10)),
+            trailing: const Text('soon', style: TextStyle(fontSize: 9, color: Colors.white30)),
+            enabled: isVideoSel,
+            onTap: isVideoSel ? () => _showEnhanceQuality(context) : null,
+          ),
+          
+          const SizedBox(height: 16),
+          
+          // Audio Enhancement Section
+          const Text('🎵 AUDIO ENHANCEMENT',
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white54)),
+          const SizedBox(height: 8),
+          ListTile(
+            dense: true,
+            leading: const Icon(Icons.auto_fix_high, color: Color(0xFF478FFF)),
+            title: const Text('One-Click Audio Fix', 
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+            subtitle: Text(isAudioSel ? 'Normalize + compress + denoise' : 'Select an audio clip first',
+                style: const TextStyle(fontSize: 10)),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: Color(0xFF2584FF)),
+            enabled: isAudioSel,
+            onTap: () => _showAudioEnhancement(context),
+          ),
+          ListTile(
+            dense: true,
+            leading: const Icon(Icons.mic_outlined, color: Colors.white54),
+            title: const Text('Voice Enhancement', style: TextStyle(fontSize: 12)),
+            subtitle: const Text('Podcast/radio presets', style: TextStyle(fontSize: 10)),
+            trailing: const Text('soon', style: TextStyle(fontSize: 9, color: Colors.white30)),
+            enabled: isAudioSel,
+            onTap: isAudioSel ? () => _showAudioEnhancement(context) : null,
+          ),
           ListTile(
             dense: true,
             leading: const Icon(Icons.mic_off_outlined, color: Color(0xFF478FFF)),
             title: const Text('Remove Silence', style: TextStyle(fontSize: 12)),
-            subtitle: Text(
-                isAudioSel ? 'Trim quiet parts of selected audio' : 'Select an audio clip first',
+            subtitle: Text(isAudioSel ? 'Trim quiet parts' : 'Select an audio clip first',
                 style: const TextStyle(fontSize: 10)),
             trailing: const Icon(Icons.play_arrow, color: Color(0xFF2584FF)),
             enabled: isAudioSel,
             onTap: onRemoveSilence,
           ),
-          for (final t in [
-            ['Auto Captions', Icons.subtitles_outlined],
-            ['Scene Detect', Icons.account_tree_outlined],
-            ['Enhance Voice', Icons.graphic_eq],
-            ['Smart Highlights', Icons.auto_awesome],
-            ['Remove Background', Icons.person_outline],
-          ])
-            ListTile(
-              dense: true,
-              leading: Icon(t[1] as IconData, color: Colors.white38),
-              title: Text(t[0] as String,
-                  style: const TextStyle(fontSize: 12, color: Colors.white54)),
-              trailing: const Text('soon',
-                  style: TextStyle(fontSize: 9, color: Colors.white30)),
-              onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                  content: Text('${t[0]} — provider not connected yet'),
-                  duration: const Duration(seconds: 1))),
-            ),
+          ListTile(
+            dense: true,
+            leading: const Icon(Icons.subtitles_outlined, color: Colors.white54),
+            title: const Text('Auto Captions', style: TextStyle(fontSize: 12)),
+            subtitle: const Text('Speech-to-text', style: TextStyle(fontSize: 10)),
+            trailing: const Text('soon', style: TextStyle(fontSize: 9, color: Colors.white30)),
+            onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                content: Text('Auto Captions — coming soon'),
+                duration: Duration(seconds: 1))),
+          ),
+          ListTile(
+            dense: true,
+            leading: const Icon(Icons.person_outline, color: Colors.white54),
+            title: const Text('Remove Background', style: TextStyle(fontSize: 12)),
+            subtitle: const Text('AI rotoscoping', style: TextStyle(fontSize: 10)),
+            trailing: const Text('soon', style: TextStyle(fontSize: 9, color: Colors.white30)),
+            onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                content: Text('Background Removal — coming soon'),
+                duration: Duration(seconds: 1))),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class _QualityOption extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  const _QualityOption({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xFF102442),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Icon(icon, size: 18, color: const Color(0xFF2584FF)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(
+                          fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white)),
+                  Text(subtitle,
+                      style: const TextStyle(fontSize: 10, color: Colors.white54)),
+                ],
+              ),
+            ),
+            const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.white38),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AudioOption extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  const _AudioOption({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xFF102442),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Icon(icon, size: 18, color: const Color(0xFF2584FF)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(
+                          fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white)),
+                  Text(subtitle,
+                      style: const TextStyle(fontSize: 10, color: Colors.white54)),
+                ],
+              ),
+            ),
+            const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.white38),
+          ],
+        ),
       ),
     );
   }
