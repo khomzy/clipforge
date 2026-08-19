@@ -1,22 +1,27 @@
 ```
-# Build artifacts
+# Compiled and build artifacts
 *.pyc
 __pycache__/
 *.o
 *.obj
-*.exe
-*.dll
-*.so
-*.a
-*.out
-build/
 dist/
+build/
 target/
 
 # Dependencies
-node_modules/
-venv/
 .venv/
+venv/
+node_modules/
+.julia/
+.zig-cache/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Environment
 .env
 .env.local
 *.env.*
@@ -26,21 +31,17 @@ venv/
 .idea/
 *.swp
 *.swo
-*.tmp
-
-# Logs
-*.log
 
 # Coverage
+.coverage
 coverage/
 htmlcov/
-.coverage
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Compressed files
+# Archives
 *.zip
 *.gz
 *.tar
