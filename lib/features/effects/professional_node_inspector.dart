@@ -325,15 +325,42 @@ class _ProfessionalNodeInspectorState extends State<ProfessionalNodeInspector>
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: presets.EffectPresets.colorGrading.map((preset) {
-            return ActionChip(
-              label: Text(preset.name, style: const TextStyle(fontSize: 10)),
+          children: [
+            // Placeholder presets - can be expanded later
+            ActionChip(
+              label: const Text('Film Look', style: TextStyle(fontSize: 10)),
               onPressed: () {
-                node.params.addAll(preset.parameters);
+                node.params['lift'] = 0.1;
+                node.params['gamma'] = 1.1;
+                node.params['gain'] = 1.05;
                 widget.onChanged?.call();
               },
-            );
-          }).toList(),
+            ),
+            ActionChip(
+              label: const Text('Vivid', style: TextStyle(fontSize: 10)),
+              onPressed: () {
+                node.params['saturation'] = 1.3;
+                node.params['contrast'] = 1.1;
+                widget.onChanged?.call();
+              },
+            ),
+            ActionChip(
+              label: const Text('Cool', style: TextStyle(fontSize: 10)),
+              onPressed: () {
+                node.params['temp'] = -10;
+                node.params['tint'] = 5;
+                widget.onChanged?.call();
+              },
+            ),
+            ActionChip(
+              label: const Text('Warm', style: TextStyle(fontSize: 10)),
+              onPressed: () {
+                node.params['temp'] = 15;
+                node.params['tint'] = -5;
+                widget.onChanged?.call();
+              },
+            ),
+          ],
         ),
       ],
     );
@@ -465,11 +492,34 @@ class _ProfessionalNodeInspectorState extends State<ProfessionalNodeInspector>
                 context: context,
                 builder: (ctx) => AlertDialog(
                   content: SingleChildScrollView(
-                    child: ColorPicker(
-                      pickerColor: value,
-                      onColorChanged: (c) => Navigator.pop(ctx, c),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('Select Color', style: TextStyle(color: Colors.white, fontSize: 16)),
+                        const SizedBox(height: 16),
+                        GridView.builder(
+                          shrinkWrap: true,
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 6,
+                            mainAxisSpacing: 8,
+                            crossAxisSpacing: 8,
+                          ),
+                          itemCount: Colors.primaries.length,
+                          itemBuilder: (ctx, i) => GestureDetector(
+                            onTap: () => Navigator.pop(ctx, Colors.primaries[i]),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.primaries[i],
+                                borderRadius: BorderRadius.circular(4),
+                                border: Border.all(color: Colors.white24),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
+                  backgroundColor: Colors.grey[900],
                 ),
               );
               if (color != null) {

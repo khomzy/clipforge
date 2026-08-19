@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'node_model.dart';
@@ -191,10 +192,10 @@ class ChannelMask {
   
   static const all = ChannelMask();
   static const rgb = ChannelMask(alpha: false);
-  static const alpha = ChannelMask(red: false, green: false, blue: false);
-  static const red = ChannelMask(green: false, blue: false, alpha: false);
-  static const green = ChannelMask(red: false, blue: false, alpha: false);
-  static const blue = ChannelMask(red: false, green: false, alpha: false);
+  static const alphaOnly = ChannelMask(red: false, green: false, blue: false);
+  static const redOnly = ChannelMask(green: false, blue: false, alpha: false);
+  static const greenOnly = ChannelMask(red: false, blue: false, alpha: false);
+  static const blueOnly = ChannelMask(red: false, green: false, alpha: false);
   
   ChannelMask operator &(ChannelMask other) => ChannelMask(
     red: red && other.red,
