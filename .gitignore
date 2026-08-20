@@ -1,71 +1,35 @@
 ```
-# Compiled and build artifacts
-*.pyc
-__pycache__/
-*.o
-*.obj
-*.class
-*.exe
-*.dll
-*.so
-*.a
-*.out
-
 # Dependencies
-node_modules/
-venv/
-.venv/
-.env
-.env.local
-.env.*
+.pub/
+.buildlog
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
 
-# Build directories
-dist/
+# Generated plugin code
+lib/generated_plugin_registrant.dart
+
+# Build outputs
 build/
-target/
-.gradle/
+.dart_tool/
 
-# Python specific
-*.pyc
-__pycache__/
-*.pyo
-*.pyd
-.Python
-*.so
-.coverage
-htmlcov/
-.coverage.*
-.python-version
-
-# Logs and temp files
-*.log
-*.tmp
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
 *.swp
 *.swo
 
-# OS generated files
+# OS files
 .DS_Store
 Thumbs.db
-ehthumbs.db
-Icon?
-.directory
-.Trashes
-*.nib
 
-# Editor related
-.vscode/
-.idea/
-*.swp
-*.swo
+# Logs
+*.log
 
-# Testing
-.coverage
-htmlcov/
-.pytest_cache/
-.mypy_cache/
-
-# Distribution / packaging
-.Python
-*.egg-info/
-MANIFEST
+# Temporary files
+*.tmp
+*.temp
 ```

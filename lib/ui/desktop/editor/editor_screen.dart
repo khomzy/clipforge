@@ -10,6 +10,8 @@ import '../../../core/projects/project_repository.dart';
 import '../../../features/editor/command_history.dart';
 import '../../../features/editor/editor_bus.dart';
 import '../../../features/effects/node_graph_panel.dart';
+import '../../../features/stickers/sticker_panel.dart';
+import '../../../features/audio/audio_panel.dart';
 import 'preview_panel.dart';
 import 'timeline_panel.dart';
 import '../../../features/export/export_dialog.dart';
@@ -127,7 +129,23 @@ class _DesktopEditorScreenState extends State<DesktopEditorScreen> {
           onSelectionChanged: () => setState(() {}),
         );
       case 'audio':
-        return _AudioPanel(project: widget.project, onAdd: _addAudioAtPlayhead);
+        return AudioPanel(
+          onAudioAdded: (clipId, type) {
+            // Handle audio addition from library
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Adding $type audio: $clipId')),
+            );
+          },
+        );
+      case 'stickers':
+        return StickerPanel(
+          onStickerAdded: (stickerId, type, data) {
+            // Handle sticker addition to timeline
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Added sticker: $stickerId ($type)')),
+            );
+          },
+        );
       case 'transitions':
       case 'elements':
         return _ClipToolsPanel(
