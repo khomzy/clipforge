@@ -1,17 +1,30 @@
-# clipforge
+# ClipForge
 
-A new Flutter project.
+ClipForge is a Flutter-based video editor.
 
-## Getting Started
+## Development
 
-This project is a starting point for a Flutter application.
+Install the Flutter SDK, then run:
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Run the test suite with `flutter test`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## License
+
+Copyright (C) 2026 Kondwani Ngowela.
+
+Except for third-party components, ClipForge's original source code is
+licensed under the GNU Affero General Public License, version 3. See
+[LICENSE](LICENSE).
+
+Third-party components retain their own licenses. In particular,
+`native/third_party/miniaudio.h` is separately available under the licensing
+choices stated in that file.
+
+## Commercial licensing
+
+For a separate commercial license, contact [@khomzy](https://github.com/khomzy).
